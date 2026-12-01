@@ -6,6 +6,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: unzip -q "$(ls -S | head -1)"
+      - name: Fix VideoEditor
+        run: |
+          f=NAVASZONE/app/src/main/java/com/example/navaszone/editor/VideoEditor.kt
+          sed -i 's/listOf(OverlayEffect(ImmutableList.of(overlay)))/listOf(OverlayEffect(listOf<TextureOverlay>(overlay)))/' $f
+          sed -i 's/^import androidx.media3.effect.TextOverlay$/import androidx.media3.effect.TextOverlay\nimport androidx.media3.effect.TextureOverlay/' $f
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
